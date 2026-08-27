@@ -1,0 +1,23 @@
+{
+  "name": "lumina-neumorphic-studio",
+  "version": "1.0.0",
+  "description": "Pure White & Translucent Neumorphic Soft Spatial AI Studio with Three.js Refractive Pearl Glass and Haptic Rotary Dials",
+  "main": "server.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "neumorphism",
+    "soft-ui",
+    "white-theme",
+    "translucent",
+    "threejs",
+    "pearl-glass",
+    "vibecoding"
+  ],
+  "author": "Abdulaziz Otajonov & Community",
+  "license": "MIT"
+}

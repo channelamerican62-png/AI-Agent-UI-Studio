@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw // Terminal-Pro Neo-Brutalism & Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MASTER WINDOW FRAME -->
+  <div class="terminal-window" id="terminal-window">
+    
+    <!-- TOP WINDOW CONTROLS BAR -->
+    <div class="window-top-bar">
+      <div class="bar-left">
+        <div class="mac-dots">
+          <span class="dot dot-red" title="Close"></span>
+          <span class="dot dot-yellow" title="Minimize"></span>
+          <span class="dot dot-green" title="Expand"></span>
+        </div>
+        <button class="panel-toggle-btn active" id="btn-toggle-left" title="Toggle Vault & Subagents Panel (Ctrl+B)">
+          <span class="toggle-icon">◀</span> [📂 VAULT & SUBAGENTS]
+        </button>
+      </div>
+
+      <div class="bar-center">
+        <div class="top-title">OPENCLAW // TERMINAL-PRO V2.5</div>
+        <button class="chat-focus-btn" id="btn-focus-chat" title="Toggle Full Chat Width Mode (Ctrl+M)">
+          ⛶ [MAX CHAT]
+        </button>
+      </div>
+
+      <div class="bar-right">
+        <button class="panel-toggle-btn active" id="btn-toggle-right" title="Toggle Git Diff Panel (Ctrl+D)">
+          [DIFF & TELEMETRY] <span class="toggle-icon">▶</span>
+        </button>
+        <div class="top-meta">SESSION: 5bef2fee</div>
+      </div>
+    </div>
+
+    <!-- MAIN 3-COLUMN LAYOUT -->
+    <div class="terminal-body" id="terminal-body">
+      
+      <!-- ==============================================
+           LEFT COLUMN: UPLOADED ASSETS VAULT & SUBAGENTS
+           ============================================== -->
+      <aside class="col-left" id="col-left">
+        
+        <!-- 📂 SECTION 1: UPLOADED FILES & IMAGES VAULT (REUSABLE ASSETS) -->
+        <div class="vault-container">
+          <div class="vault-header">
+            <div class="vault-title-group">
+              <span class="vault-icon">📂</span>
+              <span class="vault-title">ATTACHMENTS VAULT</span>
+            </div>
+            <button class="vault-upload-trigger" id="btn-vault-upload" title="Upload new file to vault">
+              + UPLOAD
+            </button>
+          </div>
+          
+          <div class="vault-file-list" id="vault-file-list">
+            <div class="vault-empty-state" id="vault-empty">
+              <span>📭 Hali fayl yuklanmagan.</span>
+              <small>Rasm yoki faylni shu yerga tashlang</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🤖 SECTION 2: SUBAGENTS -->
+        <div class="daemon-card active" id="card-daemon-1">
+          <div class="daemon-header">
+            <span class="daemon-id">01::VISION_PARSER</span>
+            <span class="status-badge green">ACTIVE</span>
+          </div>
+          <p class="daemon-desc">Multimodal image analysis & OCR document extractor</p>
+        </div>
+
+        <div class="daemon-card active" id="card-daemon-2">
+          <div class="daemon-header">
+            <span class="daemon-id">02::AST_REFACTOR</span>
+            <span class="status-badge green">ACTIVE</span>
+          </div>
+          <p class="daemon-desc">Refactoring & code optimization engine</p>
+        </div>
+
+        <!-- ⌨️ SECTION 3: KEYBOARD HOTKEYS -->
+        <div class="hotkey-card">
+          <div class="hotkey-row">
+            <span class="key-combo">Ctrl+B:</span>
+            <span class="key-desc">Toggle Left Vault</span>
+          </div>
+          <div class="hotkey-row">
+            <span class="key-combo">Ctrl+D:</span>
+            <span class="key-desc">Toggle Right Diff</span>
+          </div>
+          <div class="hotkey-row">
+            <span class="key-combo">Ctrl+M:</span>
+            <span class="key-desc">Max Chat Width</span>
+          </div>
+          <div class="hotkey-row">
+            <span class="key-combo">Ctrl+K:</span>
+            <span class="key-desc">Command Palette</span>
+          </div>
+        </div>
+
+        <!-- 🎨 SECTION 4: ACCENT PALETTES -->
+        <div class="accent-palette-section">
+          <div class="palette-title">ACCENT COLORS</div>
+          <div class="palette-swatches">
+            <button class="swatch-btn swatch-green active" data-color="green" title="Terminal Green (#00FF66)"></button>
+            <button class="swatch-btn swatch-yellow" data-color="yellow" title="Cyber Yellow (#FFE600)"></button>
+            <button class="swatch-btn swatch-white" data-color="white" title="Pure White (#FFFFFF)"></button>
+            <button class="swatch-btn swatch-red" data-color="red" title="Alert Red (#FF4D4D)"></button>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ==============================================
+           CENTER COLUMN: RAW MONOSPACE CHAT & PROMPT
+           ============================================== -->
+      <section class="col-center" id="col-center">
+        
+        <!-- STATUS SUB-BAR -->
+        <div class="chat-sub-bar">
+          <div class="chat-status-indicator">
+            <span class="status-dot"></span>
+            <span>OPENCLAW ENGINE: <strong>ONLINE</strong> (gemini-3.6-flash // Multimodal)</span>
+          </div>
+          <div class="quick-layout-tags">
+            <span class="layout-tag" id="tag-layout-status">LAYOUT: 3-PANEL DEV MODE</span>
+          </div>
+        </div>
+
+        <!-- MESSAGES STREAM (DRAG & DROP ZONE) -->
+        <div class="chat-stream" id="chat-stream">
+          
+          <!-- AGENT GREETING MESSAGE -->
+          <div class="chat-msg-block agent-msg">
+            <div class="msg-avatar-tag">A</div>
+            <div class="msg-content-area">
+              <div class="raw-text-box">
+                <p><strong>Hello Abdulaziz aka!</strong></p>
+                <p>I am OpenClaw 🦞 — your high-throughput Neo-Brutalist AI Terminal Assistant. I can read images, scrape URLs, write code, search the web, and store your media assets in the <strong>📂 Attachments Vault</strong> on the left.</p>
+                <p style="color: var(--accent-yellow); font-size: 11px; margin-top: 6px;">💡 <em>Tip: Rasm yoki fayllarni chatga tashlang (Drag & Drop) yoki <strong>📎</strong> tugmasi orqali yuklang. Yuklangan barcha fayllar chapdagi <strong>Vault</strong>da saqlanadi va ularni xohlagan vaqtda qayta ishlatishingiz mumkin!</em></p>
+              </div>
+
+              <!-- INLINE SMART CHIP FOR REASONING (EXPANDABLE) -->
+              <div class="inline-smart-chip" onclick="this.classList.toggle('expanded')">
+                <div class="chip-header">
+                  <span class="chip-icon">🧠</span>
+                  <span class="chip-summary">[ REASONING_ENGINE // STEP 1..4 (0.14s) · 🌐 DDG Search: Synced ]</span>
+                  <span class="chip-arrow">▼</span>
+                </div>
+                <div class="chip-details">
+                  <div class="tree-line">Raw parsing input in syntax tree <span class="tree-time">[0.02s]</span></div>
+                  <div class="tree-line">├── ASCII box-drawing tree initialized <span class="tree-time">[0.00.48s]</span></div>
+                  <div class="tree-line">│   ├── Thinking connectors: record modification</div>
+                  <div class="tree-line">│   └── AST structural pipeline verification</div>
+                  <div class="tree-line">├── Inline packet & diff buffer update <span class="tree-time">[0.00.14s]</span></div>
+                  <div class="tree-line">└── Synthesizing final response output <span class="tree-time">[0.00.04s]</span></div>
+                </div>
+              </div>
+
+              <!-- TOOL EXECUTION CARDS -->
+              <div class="tool-exec-row">
+                <span class="tool-tag">[TOOL_EXEC]</span>
+                <span class="tool-cmd">&gt;&gt; fetch_webpage_reader(&quot;https://github.com&quot;) -&gt; [200 OK]</span>
+                <span class="tool-exit">[EXIT 0]</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BOTTOM PROMPT BAR WITH STAGED ATTACHMENTS TRAY -->
+        <div class="terminal-prompt-bar">
+          
+          <!-- STAGED ATTACHMENTS CHIP STRIP -->
+          <div class="staged-tray hidden" id="staged-tray"></div>
+
+          <div class="prompt-input-row">
+            <button class="attach-btn" id="btn-attach" title="Attach Image or File (Screenshots, PDFs, Code)">
+              📎
+            </button>
+            <input type="file" id="file-input-hidden" multiple accept="image/*,.pdf,.txt,.js,.py,.json,.md,.html,.css" style="display: none;" />
+
+            <span class="shell-prefix">openclaw@titan:~$</span>
+            <input type="text" id="prompt-input" class="raw-prompt-field" placeholder="Type prompt, paste URL or drag & drop files here..." autofocus />
+            <span class="blinking-cursor">█</span>
+            
+            <div class="prompt-flags">
+              <span class="flag-pill active" id="flag-fix" title="Toggle --fix-all">--fix-all</span>
+              <span class="flag-pill" id="flag-search" title="Toggle --search">--search</span>
+            </div>
+          </div>
+
+          <button class="execute-btn" id="btn-execute">
+            [EXECUTE ↵]
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- ==============================================
+           RIGHT COLUMN: HARDCORE GIT DIFF & TELEMETRY
+           ============================================== -->
+      <aside class="col-right" id="col-right">
+        
+        <div class="telemetry-bar">
+          <span class="mem-label">MEM:</span>
+          <span class="mem-visual">[██████░░░░]</span>
+          <span class="mem-pct">58%</span>
+          <span class="lat-divider">//</span>
+          <span class="lat-label">LATENCY:</span>
+          <span class="lat-val" id="telemetry-lat">0.8ms</span>
+        </div>
+
+        <div class="diff-container">
+          <div class="diff-code-window" id="diff-code-window">
+            
+            <div class="diff-line"><span class="line-num">1</span><span class="line-code">class rv/t/conf/dev/oponent {</span></div>
+            <div class="diff-line"><span class="line-num">2</span><span class="line-code">&nbsp;&nbsp;class class {</span></div>
+            <div class="diff-line"><span class="line-num">3</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;// spestist synits</span></div>
+            <div class="diff-line"><span class="line-num">4</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;in coet a = enow * b0;</span></div>
+            <div class="diff-line"><span class="line-num">5</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;const code real(se =&gt; {</span></div>
+            <div class="diff-line diff-add"><span class="line-num">6</span><span class="diff-marker">+</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;added code.parameters;</span></div>
+            <div class="diff-line diff-add"><span class="line-num">7</span><span class="diff-marker">+</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;consom.ooleeling, plant</span></div>
+            <div class="diff-line diff-add"><span class="line-num">8</span><span class="diff-marker">+</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;consom.gottUetemnat+ind</span></div>
+            <div class="diff-line"><span class="line-num">9</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;};</span></div>
+            <div class="diff-line"><span class="line-num">10</span><span class="line-code"></span></div>
+            <div class="diff-line"><span class="line-num">11</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;oi = ad;</span></div>
+            <div class="diff-line diff-del"><span class="line-num">12</span><span class="diff-marker">-</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;nenecode = od;</span></div>
+            <div class="diff-line diff-del"><span class="line-num">13</span><span class="diff-marker">-</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;const.cocode.init[[]];</span></div>
+            <div class="diff-line diff-del"><span class="line-num">14</span><span class="diff-marker">-</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;deletion = ad;</span></div>
+            <div class="diff-line"><span class="line-num">15</span><span class="line-code"></span></div>
+            <div class="diff-line"><span class="line-num">16</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;if (cons.ndd(e)) {</span></div>
+            <div class="diff-line diff-add"><span class="line-num">17</span><span class="diff-marker">+</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cods.equot.cancohetr();</span></div>
+            <div class="diff-line diff-add"><span class="line-num">18</span><span class="diff-marker">+</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return = ads;</span></div>
+            <div class="diff-line"><span class="line-num">19</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;}</span></div>
+            <div class="diff-line"><span class="line-num">20</span><span class="line-code">&nbsp;&nbsp;&nbsp;&nbsp;system.usetdlefact());</span></div>
+            <div class="diff-line"><span class="line-num">21</span><span class="line-code">&nbsp;&nbsp;}</span></div>
+            <div class="diff-line"><span class="line-num">22</span><span class="line-code">}</span></div>
+
+          </div>
+        </div>
+
+        <div class="typography-footer">
+          <div class="typo-label">TYPOGRAPHY</div>
+          <div class="typo-desc">100% JetBrains Mono and Space Grotesk</div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

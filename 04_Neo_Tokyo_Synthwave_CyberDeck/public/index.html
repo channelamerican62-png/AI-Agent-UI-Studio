@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neo-Tokyo Synthwave // Cyber-Deck Fleet & Matrix Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Three.js for 3D Synthwave Grid Viewport -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Marked.js for Markdown Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- RETRO SYNTHWAVE PERSPECTIVE HORIZON BACKGROUND -->
+  <div class="synthwave-bg-grid"></div>
+
+  <!-- MASTER WORKSPACE SHELL -->
+  <div class="synth-app-shell" id="app-shell">
+
+    <!-- ==============================================
+         LEFT PANEL: CYBER-DECK FLEET & GAMER PROFILE
+         ============================================== -->
+    <aside class="synth-panel panel-left" id="panel-left">
+      
+      <div class="panel-section-title">LEFT PANEL <span class="dim-text">(Cyber-Deck Fleet)</span></div>
+
+      <!-- GAMER / VIBECODER PROFILE CARD -->
+      <div class="cyber-profile-card">
+        <div class="card-energy-badge">⚡</div>
+        
+        <!-- CYBER AVATAR WITH NEON VISOR -->
+        <div class="cyber-avatar-wrapper">
+          <div class="avatar-neon-glow"></div>
+          <svg class="cyber-avatar-svg" viewBox="0 0 160 160">
+            <!-- Cyber Horizon Grid in Avatar -->
+            <defs>
+              <linearGradient id="avatarGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF007A"/>
+                <stop offset="100%" stop-color="#00F2FE"/>
+              </linearGradient>
+            </defs>
+            <circle cx="80" cy="80" r="75" fill="#120A2C" stroke="url(#avatarGrad)" stroke-width="2"/>
+            <!-- Avatar Shoulders -->
+            <path d="M 30 145 C 40 105, 120 105, 130 145 Z" fill="#1F143D" stroke="#00F2FE" stroke-width="2"/>
+            <!-- Cyber Collar -->
+            <path d="M 55 125 L 80 145 L 105 125" stroke="#FF007A" stroke-width="3" fill="none"/>
+            <!-- Head & Hair -->
+            <circle cx="80" cy="72" r="32" fill="#2A1B54"/>
+            <path d="M 50 70 Q 80 30 110 70 Q 95 40 80 42 Q 65 40 50 70 Z" fill="#00F2FE"/>
+            <!-- Glowing Neon Visor -->
+            <rect x="52" y="66" width="56" height="18" rx="4" fill="#00F2FE" stroke="#FF007A" stroke-width="2"/>
+            <line x1="56" y1="75" x2="104" y2="75" stroke="#FFFFFF" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="profile-level-tag">LVL 42 APEX CODER</div>
+
+        <!-- STATS & XP PROGRESS BAR -->
+        <div class="profile-stats-row">
+          <span>Tokens Saved: <strong class="text-cyan">+48.2k</strong></span>
+          <span>XP Bar: <strong class="text-white">8,750</strong>/10,000</span>
+        </div>
+
+        <div class="xp-bar-container">
+          <div class="xp-bar-fill" style="width: 87.5%;">
+            <div class="xp-bar-thumb"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ACTIVE SUBAGENT STATUS -->
+      <div class="subagents-section">
+        <div class="subagent-section-label">ACTIVE SUBAGENT STATUS</div>
+
+        <!-- SUBAGENT 1: Cyan Visor -->
+        <div class="subagent-card card-cyan-glow">
+          <div class="subagent-icon-box cyan-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00F2FE" stroke-width="2"><path d="M2 12h20M7 8h10M9 16h6"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <div class="subagent-info">
+            <div class="subagent-name">Subagent Status</div>
+            <div class="subagent-desc">Animated cyberpunk</div>
+          </div>
+        </div>
+
+        <!-- SUBAGENT 2: Magenta Mecha -->
+        <div class="subagent-card card-magenta-glow">
+          <div class="subagent-icon-box magenta-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF007A" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2"/></svg>
+          </div>
+          <div class="subagent-info">
+            <div class="subagent-name">Subagent Status</div>
+            <div class="subagent-desc">Animated cyberpunk</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ACCENT COLORS TOKEN BLOCK -->
+      <div class="tokens-section">
+        <div class="token-title">ACCENT COLORS</div>
+        <div class="token-grid">
+          <div class="token-item"><div class="token-swatch bg-magenta"></div><span>Hot Neon Magenta</span></div>
+          <div class="token-item"><div class="token-swatch bg-cyan"></div><span>Laser Cyan</span></div>
+          <div class="token-item"><div class="token-swatch bg-emerald"></div><span>Neon Emerald</span></div>
+          <div class="token-item"><div class="token-swatch bg-ultraviolet"></div><span>Ultraviolet #8B5CF6</span></div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ==============================================
+         CENTER PANEL: NEO-CHAT STREAM & CYBER-DECK
+         ============================================== -->
+    <main class="synth-panel panel-center" id="panel-center">
+      
+      <div class="panel-header-bar">
+        <span class="panel-section-title">CENTER PANEL <span class="dim-text">(Neo-Chat Stream)</span></span>
+        <div class="header-controls">
+          <button class="header-icon-btn" id="btn-toggle-cinema" title="Fullscreen Cinema Mode">⛶</button>
+          <button class="header-icon-btn" id="btn-toggle-collapse" title="Collapse Stream">∨</button>
+        </div>
+      </div>
+
+      <!-- CHAT STREAM SCROLL AREA -->
+      <div class="chat-messages-container" id="chat-messages-container">
+        
+        <!-- INITIAL USER MESSAGE (1:1 PIXEL MATCH) -->
+        <div class="chat-row user-row">
+          <div class="row-icon-box magenta-bubble">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <div class="user-msg-bubble">
+            Sleek conversation stream with glowing neon accents. Features for next-generation vibecoders and AI hackers inspret.
+          </div>
+        </div>
+
+        <!-- INITIAL ASSISTANT CYBER-REASONING MATRIX -->
+        <div class="chat-row assistant-row">
+          <div class="row-icon-box cyan-brain">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00F2FE" stroke-width="2"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z"/></svg>
+          </div>
+
+          <div class="assistant-content-stack">
+            
+            <!-- CYBER-REASONING // 2.8ms CARD -->
+            <div class="cyber-reasoning-card">
+              <div class="reasoning-header">
+                <span class="reasoning-title">CYBER-REASONING // 2.8ms</span>
+                <span class="reasoning-arrow">∧</span>
+              </div>
+              
+              <!-- HEX MATRIX MEMORY STREAM -->
+              <div class="hex-matrix-view">
+                <div class="hex-stream-lines">
+                  <div>00005 hex 050735 exacw matrix co____soms_matrix heas; hems;</div>
+                  <div>00008 hex 158337 excow matrix a04ou x____neural point hems:</div>
+                  <div>00005 hex 157524____lw matrix auteb ute____neural trajectory</div>
+                  <div>00005 hex 155860____lw matrix a04ou hege__neural point hems:</div>
+                  <div>00005 hex 159708____lw matrix a04ou hege__neural trajectory</div>
+                  <div>00005 hex 158885__________hetox oasex matrix point funsion</div>
+                  <div>00005 hex 152004__________DO10k Dx80x matrix boss; matat</div>
+                  <div>00005 hex 150200____trix og10x 0A00x matrix point funsion</div>
+                  <div>00005 hex 152510____matrix he_____sasox neural point hems:</div>
+                  <div>00005 hex 151528____matrix anody aacox neural hess: hexs:</div>
+                  <div>00005 hex 152568____matrix aodr____x0_____neural trajectory</div>
+                  <div>00005 hex 151550____low matrix co_____nmso__neural trajectory</div>
+                  <div>00005 hex 080737 demaw matrix uet____x79_coomce?</div>
+                </div>
+
+                <!-- SYNAPTIC CONVERGENCE FIBER OVERLAY -->
+                <svg class="synaptic-fiber-svg" viewBox="0 0 460 160">
+                  <path d="M 120 20 Q 240 80 340 80" stroke="#00F2FE" stroke-width="1.2" fill="none" opacity="0.8"/>
+                  <path d="M 120 40 Q 240 80 340 80" stroke="#00F2FE" stroke-width="1.2" fill="none" opacity="0.8"/>
+                  <path d="M 120 60 Q 240 80 340 80" stroke="#00F2FE" stroke-width="1.2" fill="none" opacity="0.8"/>
+                  <path d="M 120 80 L 340 80" stroke="#00F2FE" stroke-width="1.5" fill="none" opacity="0.9"/>
+                  <path d="M 120 100 Q 240 80 340 80" stroke="#00F2FE" stroke-width="1.2" fill="none" opacity="0.8"/>
+                  <path d="M 120 120 Q 240 80 340 80" stroke="#00F2FE" stroke-width="1.2" fill="none" opacity="0.8"/>
+                  <path d="M 120 140 Q 240 80 340 80" stroke="#00F2FE" stroke-width="1.2" fill="none" opacity="0.8"/>
+                  <circle cx="340" cy="80" r="4" fill="#00F2FE"/>
+                </svg>
+              </div>
+
+            </div>
+
+            <!-- ACTION EXECUTION BADGES -->
+            <div class="execution-badge-row cyan-badge">
+              <span class="badge-label"><strong>INJECT</strong> // rust_engine.rs</span>
+              <span class="badge-status">SUCCESS 12ms</span>
+            </div>
+
+            <div class="execution-badge-row emerald-badge">
+              <span class="badge-label"><strong>AUDIT</strong> // shader.frag</span>
+              <span class="badge-status">0 ERRORS</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM CYBER-DECK BEVELED PROMPT CONSOLE -->
+      <div class="cyber-deck-prompt-wrapper">
+        <div class="cyber-deck-beveled-bar">
+          
+          <input type="text" id="prompt-input" class="cyber-input" placeholder="Quick-tag pills..." autofocus />
+
+          <!-- QUICK-TAG PILLS -->
+          <div class="quick-pills-row">
+            <button class="pill-btn pill-magenta" data-tag="/vibecode">/vibecode</button>
+            <button class="pill-btn pill-cyan" data-tag="/turbo_opt">/turbo_opt</button>
+            <button class="pill-btn pill-purple" data-tag="/audit">/audit</button>
+          </div>
+
+          <!-- CYBER SEND BUTTON -->
+          <button class="cyber-send-btn" id="btn-send" title="Send Trigger">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="2 2 22 12 2 22 2 13 14 12 2 11 2 2"/></svg>
+          </button>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ==============================================
+         RIGHT PANEL: MATRIX ARTIFACT ENGINE & VU METER
+         ============================================== -->
+    <aside class="synth-panel panel-right" id="panel-right">
+      
+      <div class="panel-section-title">RIGHT PANEL <span class="dim-text">(Matrix Artifact Engine)</span></div>
+
+      <!-- LIVE NEON SYNTAX CODE EDITOR -->
+      <div class="neon-code-editor-card">
+        <div class="editor-title-bar">
+          <span>Live neon syntax-highlighted</span>
+          <button class="copy-code-btn" id="btn-copy-code">COPY</button>
+        </div>
+        
+        <div class="editor-code-body">
+          <div class="line-nums">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+          </div>
+          <div class="code-highlighted-text" id="code-content">
+<span class="kw-pink">Rust</span> <span class="kw-yellow">an</span> <span class="kw-cyan">GLSL shaders</span> {
+
+  <span class="kw-pink">int</span> audio_shader = {
+    <span class="kw-cyan">alss</span>(1 code = <span class="kw-cyan">alss</span>(1);
+    <span class="kw-yellow">shape</span> = <span class="kw-pink">tust</span>(2, atag2);
+  }
+
+  <span class="kw-pink">wondic</span> <span class="kw-cyan">shaders</span>() {
+    <span class="kw-dim">//vibecode.loggln(aucht_hits));</span>
+    <span class="kw-pink">return</span> <span class="kw-yellow">0</span>;
+  }
+}</div>
+        </div>
+      </div>
+
+      <!-- ANIMATED NEON VU METER / AUDIO EQUALIZER -->
+      <div class="vu-meter-card">
+        <div class="vu-top-label">VU</div>
+        <canvas id="vu-canvas" class="vu-canvas" width="280" height="46"></canvas>
+        <div class="vu-scale-nums">
+          <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>28</span><span>30</span>
+        </div>
+      </div>
+
+      <!-- 3D SYNTHWAVE RETRO GRID VIEWPORT -->
+      <div class="synth-3d-grid-card">
+        <button class="grid-expand-btn">⛶</button>
+        <canvas id="synth-grid-canvas" class="synth-grid-canvas"></canvas>
+      </div>
+
+      <!-- TYPOGRAPHY FOOTER -->
+      <div class="typo-footer-block">
+        <div class="typo-tag">TYPOGRAPHY</div>
+        <div class="typo-hero">Space Grotesk</div>
+        <div class="typo-sub">JetBrains Mono <span class="dim-text">glowing drop-shadow</span></div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

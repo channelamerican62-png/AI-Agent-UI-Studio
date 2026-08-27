@@ -1,0 +1,23 @@
+{
+  "name": "terminal-pro-ai-chat",
+  "version": "2.5.0",
+  "description": "Ultra-fast, Neo-Brutalist 3-Panel AI Chat UI for Developers & Vibecoders",
+  "main": "server.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "chat-ui",
+    "neo-brutalism",
+    "terminal",
+    "vibecoding",
+    "gemini",
+    "multimodal",
+    "attachments-vault"
+  ],
+  "author": "Abdulaziz Otajonov & OpenClaw Community",
+  "license": "MIT"
+}

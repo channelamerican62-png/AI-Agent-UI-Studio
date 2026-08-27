@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RuFlo AI // Zenith Oasis Knowledge Canvas & Swarm Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MASTER WORKSPACE CONTAINER -->
+  <div class="zenith-app-shell" id="app-shell">
+
+    <!-- ==============================================
+         LEFT COLUMN: RUFLO SWARM PODS & KNOWLEDGE
+         ============================================== -->
+    <aside class="col-pods" id="col-pods">
+      
+      <!-- TOP LOGO -->
+      <div class="pods-top-header">
+        <div class="zenith-brand-logo" title="RuFlo Swarm Core">R</div>
+        <div class="brand-text-block">
+          <div class="brand-title">RUFLO AI</div>
+          <div class="brand-sub">Swarm Orchestrator</div>
+        </div>
+      </div>
+
+      <!-- SECTION: RUFLO SWARM FLEET -->
+      <div class="nav-section-title">SWARM AGENT PODS</div>
+      <div class="pods-card-list">
+        
+        <!-- POD 0: RuFlo Lead -->
+        <div class="pod-card active" data-pod="lead">
+          <div class="pod-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <div class="pod-meta">
+            <div class="pod-name">RuFlo Director</div>
+            <div class="pod-status">Master Swarm Lead</div>
+          </div>
+          <div class="pulse-dot-emerald"></div>
+        </div>
+
+        <!-- POD 1: Zenith Architect -->
+        <div class="pod-card active" data-pod="architect">
+          <div class="pod-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="pod-meta">
+            <div class="pod-name">Zenith Architect</div>
+            <div class="pod-status">Active pulsing emerald</div>
+          </div>
+          <div class="pulse-dot-emerald"></div>
+        </div>
+
+        <!-- POD 2: Research Synthesizer -->
+        <div class="pod-card active" data-pod="research">
+          <div class="pod-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <div class="pod-meta">
+            <div class="pod-name">Research Synthesizer</div>
+            <div class="pod-status">134 Skills Auto-Router</div>
+          </div>
+          <div class="pulse-dot-emerald"></div>
+        </div>
+
+        <!-- POD 3: Doc Engine -->
+        <div class="pod-card active" data-pod="doc">
+          <div class="pod-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="pod-meta">
+            <div class="pod-name">Doc Engine</div>
+            <div class="pod-status">Notion Live Syncer</div>
+          </div>
+          <div class="pulse-dot-emerald"></div>
+        </div>
+
+      </div>
+
+      <!-- SECTION: PROJECT NOTEBOOKS -->
+      <div class="nav-section-title">PROJECT PROJECTS</div>
+      <div class="notebook-links-list">
+        <div class="nb-link active"><span class="nb-icon">📄</span> Knowledge notebooks</div>
+        <div class="nb-link"><span class="nb-icon">📄</span> Research Synthesizer</div>
+        <div class="nb-link"><span class="nb-icon">📄</span> Doc Engine</div>
+        <div class="nb-link"><span class="nb-icon">📄</span> Project notebook</div>
+        <div class="nb-link"><span class="nb-icon">📄</span> Zenith Architect</div>
+      </div>
+
+      <!-- SECTION: HOTKEYS CHEAT SHEET -->
+      <div class="nav-section-title">SHORTCUTS</div>
+      <div class="shortcuts-mini-card">
+        <div class="sc-row"><span>Ctrl+B</span> <span>Toggle Pods</span></div>
+        <div class="sc-row"><span>Ctrl+D</span> <span>Toggle Docs</span></div>
+        <div class="sc-row"><span>Ctrl+M</span> <span>Zen Mode</span></div>
+      </div>
+
+      <!-- BOTTOM USER SESSION CAPSULE -->
+      <div class="session-card">
+        <div class="session-user-row">
+          <div class="user-avatar-circle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="session-title-group">
+            <div class="session-title">Calm Session</div>
+            <div class="session-subtitle">RuFlo Swarm AI</div>
+          </div>
+        </div>
+        <div class="session-metrics-row">
+          <div class="metric-item">
+            <div class="metric-val">134</div>
+            <div class="metric-lbl">Skills</div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <div class="metric-val" id="session-timer">24m</div>
+            <div class="metric-lbl">Session</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ==============================================
+         CENTER COLUMN: CONVERSATIONAL CANVAS STREAM
+         ============================================== -->
+    <main class="col-canvas" id="col-canvas">
+      
+      <!-- TOP CANVAS HEADER WITH TOGGLE CONTROLS -->
+      <div class="canvas-header">
+        <div class="header-left">
+          <button class="toggle-pill-btn active" id="btn-toggle-pods" title="Toggle Left Pods (Ctrl+B)">
+            ◀ [PODS]
+          </button>
+          <span class="canvas-title">Conversational Canvas Stream</span>
+        </div>
+        <div class="header-actions">
+          <button class="zen-mode-btn" id="btn-zen-mode" title="Toggle Max Canvas / Zen Mode (Ctrl+M)">
+            ⛶ [ZEN FOCUS]
+          </button>
+          <button class="toggle-pill-btn active" id="btn-toggle-docs" title="Toggle Right Docs (Ctrl+D)">
+            [DOCS & MAP] ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- CHAT & CANVAS STREAM -->
+      <div class="canvas-stream-body" id="canvas-stream">
+        
+        <!-- SVG SYNAPTIC CONNECTIONS LAYER -->
+        <svg class="synaptic-curves-layer" id="synaptic-layer">
+          <path id="curve-1" d="M 45 40 C 45 100, 55 120, 80 120" stroke="url(#mintGradient)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path id="curve-2" d="M 45 40 C 45 220, 55 240, 75 250" stroke="url(#mintGradient)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="mintGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#34D399" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#059669" stop-opacity="0.3"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- MESSAGE 1: RUFLO GREETING -->
+        <div class="canvas-item-row" id="item-intro">
+          <div class="item-avatar-brand" style="background:#064E3B; color:var(--accent-mint);">R</div>
+          <div class="item-body-content">
+            <div class="assistant-label">RuFlo Swarm AI</div>
+            <p class="flowing-prose">Salom, <strong>Abdulaziz aka</strong>! Men <strong>RuFlo AI</strong> — sizning shaxsiy Multi-Agent Swarm direktoringizman. 134 ta ixtisoslashgan mahorat, neyron xaritalash va avtonom boshqaruv tizimi bilan xizmatingizdaman.</p>
+            
+            <!-- COGNITIVE TRAJECTORY & SYNTHESIS CARD -->
+            <div class="cognitive-card" id="cognitive-card">
+              <div class="cognitive-header">
+                <span class="cog-title">Cognitive Trajectory & Synthesis</span>
+                <span class="cog-wave">~</span>
+              </div>
+              <div class="cog-content">
+                <div class="cog-subheading">Thought stream is expandable:</div>
+                <ul class="cog-bullet-list">
+                  <li>Cognitive trajectory & Synthesis thought stream and node connects node to correction makes point stream connected by <strong class="text-mint">delicate mint-green synaptic curves.</strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- TOOL BADGES -->
+            <div class="tool-chips-group">
+              <span class="tool-chip-green">
+                <span class="check-icon">✓</span> read_specifications.md <span class="chip-duration">- 8ms</span>
+              </span>
+              <span class="tool-chip-green">
+                <span class="check-icon">✓</span> scaffold_module.ts
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- MESSAGE 2: ASSISTANT EDITORIAL RESPONSE -->
+        <div class="canvas-item-row" id="item-assistant">
+          <div class="item-avatar-assistant">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="item-body-content">
+            <div class="assistant-label">Assistant</div>
+            <p class="flowing-prose">The assistant response is formatted with editorial elegance, including a soft emerald-tinted callout:</p>
+            
+            <!-- SOFT EMERALD-TINTED CALLOUT QUOTE CARD -->
+            <div class="emerald-callout-card">
+              <span class="quote-symbol">❝</span>
+              <p class="quote-text">Soft emerald-tinted callout quote card to quickly deploy and emotional connect.</p>
+            </div>
+
+            <p class="flowing-prose" style="margin-top: 14px;">Clean syntax-highlighted code block with a vibrant response:</p>
+
+            <!-- SYNTAX HIGHLIGHTED CODE BLOCK -->
+            <div class="syntax-code-card">
+              <div class="code-top-actions">
+                <button class="code-copy-btn" id="btn-copy-code" title="Copy Code">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+              <pre class="code-pre"><code class="code-content"><span class="c-keyword">export</span> {
+  <span class="c-prop">important</span>: [<span class="c-string">'assist_content'</span>, datefiation.<span class="c-func">ntext</span>(sund)],
+  <span class="c-keyword">return</span> [<span class="c-string">'scaffold_module'</span>]
+}</code></pre>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM FLOATING PILL PROMPT BAR -->
+      <div class="floating-prompt-wrapper">
+        <div class="floating-prompt-pill">
+          <input type="text" id="prompt-input" class="pill-input-field" placeholder="Ask RuFlo Swarm or type task..." autofocus />
+          <button class="pill-voice-btn" id="btn-voice" title="Voice dictation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5v14M7 5v14M2 9v6M22 9v6"/></svg>
+          </button>
+          <button class="pill-send-btn" id="btn-send" title="Send message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ==============================================
+         RIGHT COLUMN: LIVE DOCUMENT & INTERACTIVE NODE CANVAS
+         ============================================== -->
+    <aside class="col-document-node" id="col-right">
+      
+      <!-- TOP HEADER -->
+      <div class="doc-header">
+        <div class="header-left">
+          <button class="back-arrow-btn" id="btn-close-right">×</button>
+          <span class="doc-title">Live Document & Node Canvas</span>
+        </div>
+      </div>
+
+      <!-- SPLIT VIEW CONTENT -->
+      <div class="split-body-grid">
+        
+        <!-- LEFT SUB-PANE: LIVE NOTION-STYLE DOCUMENT -->
+        <div class="notion-doc-pane" id="notion-doc-pane">
+          
+          <h1 class="notion-h1">Live Notion-style documentation</h1>
+          
+          <h2 class="notion-h2">Headers</h2>
+          <p class="notion-p">A live Notion draft with a live style documentation.</p>
+
+          <h2 class="notion-h2">Checklists</h2>
+          <div class="notion-checklist" id="notion-checklist-box">
+            <label class="check-item"><input type="checkbox" checked /> <span class="check-label">Agreement draft</span></label>
+            <label class="check-item"><input type="checkbox" checked /> <span class="check-label">Analysis checklist</span></label>
+            <label class="check-item"><input type="checkbox" /> <span class="check-label">Chatford roadmap</span></label>
+            <label class="check-item"><input type="checkbox" /> <span class="check-label">Project charter</span></label>
+          </div>
+
+          <h2 class="notion-h2">Tasks</h2>
+          <div class="notion-checklist">
+            <label class="check-item"><input type="checkbox" checked /> <span class="check-label">Clear file documentation</span></label>
+            <label class="check-item"><input type="checkbox" /> <span class="check-label">Check checklist</span></label>
+            <label class="check-item"><input type="checkbox" /> <span class="check-label">Check for node</span></label>
+            <label class="check-item"><input type="checkbox" /> <span class="check-label">Check print log</span></label>
+          </div>
+
+          <h2 class="notion-h2">Contents</h2>
+          <ul class="notion-bullets">
+            <li>Set up in the Notion-style documentation</li>
+            <li>Live interactive non-linear productivity draft</li>
+            <li>Documentation draft</li>
+          </ul>
+
+        </div>
+
+        <!-- RIGHT SUB-PANE: INTERACTIVE NODE MAP & DESIGN TOKENS -->
+        <div class="node-canvas-pane">
+          
+          <!-- NODE MAP CARD -->
+          <div class="node-map-card">
+            <div class="node-map-header">
+              <span class="node-map-title">Node Map</span>
+              <button class="node-expand-btn" title="Expand Graph">⛶</button>
+            </div>
+            
+            <div class="node-graph-area" id="node-graph-container">
+              <svg class="neural-graph-svg" viewBox="0 0 320 280">
+                <path d="M 50 140 C 120 140, 160 50, 240 50" stroke="#34D399" stroke-width="2" fill="none" opacity="0.8" class="pulse-line"/>
+                <path d="M 50 140 C 120 140, 160 110, 240 110" stroke="#34D399" stroke-width="2" fill="none" opacity="0.8" class="pulse-line"/>
+                <path d="M 50 140 C 120 140, 160 170, 240 170" stroke="#34D399" stroke-width="2" fill="none" opacity="0.8" class="pulse-line"/>
+                <path d="M 50 140 C 120 140, 160 230, 240 230" stroke="#34D399" stroke-width="2" fill="none" opacity="0.8" class="pulse-line"/>
+
+                <g class="graph-node root-node" transform="translate(10, 115)">
+                  <rect width="65" height="50" rx="8" fill="#18222F" stroke="#2DD4BF" stroke-width="1.5"/>
+                  <text x="32" y="30" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600" font-family="Outfit">RuFlo</text>
+                  <circle cx="65" cy="25" r="5" fill="#34D399" class="glow-dot"/>
+                </g>
+
+                <g class="graph-node leaf-node" transform="translate(230, 30)">
+                  <rect width="80" height="36" rx="6" fill="#1A202C" stroke="#334155" stroke-width="1"/>
+                  <text x="40" y="22" text-anchor="middle" fill="#E2E8F0" font-size="10" font-family="Inter">Swarm Core</text>
+                </g>
+
+                <g class="graph-node leaf-node" transform="translate(230, 90)">
+                  <rect width="80" height="36" rx="6" fill="#1A202C" stroke="#334155" stroke-width="1"/>
+                  <text x="40" y="22" text-anchor="middle" fill="#E2E8F0" font-size="10" font-family="Inter">134 Skills</text>
+                </g>
+
+                <g class="graph-node leaf-node" transform="translate(230, 150)">
+                  <rect width="80" height="36" rx="6" fill="#1A202C" stroke="#334155" stroke-width="1"/>
+                  <text x="40" y="22" text-anchor="middle" fill="#E2E8F0" font-size="10" font-family="Inter">AgentDB</text>
+                </g>
+
+                <g class="graph-node leaf-node" transform="translate(230, 210)">
+                  <rect width="80" height="36" rx="6" fill="#1A202C" stroke="#334155" stroke-width="1"/>
+                  <text x="40" y="22" text-anchor="middle" fill="#E2E8F0" font-size="10" font-family="Inter">Telemetry</text>
+                </g>
+              </svg>
+            </div>
+
+          </div>
+
+          <!-- ACCENT COLORS DESIGN TOKENS -->
+          <div class="tokens-section">
+            <div class="token-section-title">ACCENT COLORS</div>
+            <div class="token-swatches-row">
+              <div class="swatch-card">
+                <div class="swatch-block bg-emerald"></div>
+                <div class="swatch-label">Emerald Green</div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-block bg-mint"></div>
+                <div class="swatch-label">Mint Seafoam</div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-block bg-warm-white"></div>
+                <div class="swatch-label">Soft Warm White</div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-block bg-slate"></div>
+                <div class="swatch-label">Muted Slate</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TYPOGRAPHY TOKENS -->
+          <div class="tokens-section">
+            <div class="token-section-title">TYPOGRAPHY</div>
+            <div class="typo-token-list">
+              <div class="typo-row"><strong class="typo-family">Outfit</strong> for clean modern headers</div>
+              <div class="typo-row"><strong class="typo-family">Inter</strong> for readable prose</div>
+              <div class="typo-row"><strong class="typo-family">JetBrains Mono</strong> for code</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

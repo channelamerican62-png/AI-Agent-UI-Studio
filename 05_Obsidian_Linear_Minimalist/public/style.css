@@ -1,0 +1,655 @@
+/* ===================================================
+   OBSIDIAN LINEAR // STYLESHEET
+   1:1 Pixel Match of media_1787828504959.jpg
+   =================================================== */
+
+:root {
+  --bg-deep: #080B11;
+  --bg-panel: #0D111A;
+  --bg-card: #131926;
+  --bg-subcard: #171F30;
+
+  --border-panel: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --laser-cyan: #00F2FE;
+  --neon-purple: #C084FC;
+  --neon-violet: #A855F7;
+  --neon-emerald: #10B981;
+  --neon-green-bright: #34D399;
+  --neon-blue: #38BDF8;
+  --neon-red: #EF4444;
+
+  --text-white: #FFFFFF;
+  --text-main: #E2E8F0;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-panel: 14px;
+  --radius-card: 10px;
+  --radius-pill: 999px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* MASTER CONTAINER */
+.linear-app-container {
+  width: 100vw;
+  height: 100vh;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 48px 260px 1fr 340px;
+  gap: 16px;
+}
+
+/* ICON RAIL */
+.icon-rail {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  height: calc(100vh - 32px);
+}
+
+.rail-top, .rail-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.rail-logo-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.rail-nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+.rail-nav-btn:hover { color: #FFFFFF; }
+.rail-nav-btn.active { color: var(--neon-blue); }
+
+/* OBSIDIAN PANELS */
+.obsidian-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: calc(100vh - 32px);
+}
+
+.panel-header {
+  height: 48px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.panel-title {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-white);
+}
+.flex-center { display: flex; align-items: center; gap: 8px; }
+.chat-header-icon { font-size: 14px; }
+
+.more-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 16px;
+  cursor: pointer;
+}
+.more-btn:hover { color: #FFFFFF; }
+
+/* ==============================================
+   LEFT PANEL: FLEET DOCK & TELEMETRY
+   ============================================== */
+.panel-fleet {
+  display: flex;
+  flex-direction: column;
+}
+
+.fleet-section {
+  padding: 16px 14px 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.sub-dim { color: var(--text-dim); font-weight: normal; }
+
+.subagent-dock-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subagent-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.subagent-icon-box {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subagent-name-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.subagent-title { font-size: 12px; font-weight: 600; color: #FFFFFF; }
+.subagent-sub { font-size: 10px; color: var(--text-dim); }
+
+.status-pill {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid var(--neon-emerald);
+  color: var(--neon-green-bright);
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+}
+
+.subagent-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+.mini-progress-bar {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mini-progress-fill {
+  height: 100%;
+  background: var(--neon-blue);
+}
+.progress-label {
+  font-size: 9px;
+  color: var(--text-dim);
+}
+
+/* TELEMETRY */
+.telemetry-dock-section {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.telemetry-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+.t-label { color: var(--text-muted); font-weight: 500; }
+.t-sub { color: var(--text-dim); font-size: 10px; }
+
+.telemetry-val-hero {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.context-bar-container {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.context-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #60A5FA 0%, #C084FC 100%);
+}
+
+/* ==============================================
+   CENTER PANEL: CHAT STREAM & DEEP REASONING
+   ============================================== */
+.panel-chat {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-stream-scroll {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+}
+
+.chat-topic-header {
+  font-size: 13.5px;
+  color: var(--text-main);
+  padding: 4px 0 8px 0;
+}
+
+.assistant-response-block {
+  display: flex;
+  gap: 14px;
+}
+
+.assistant-logo-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(192, 132, 252, 0.15);
+  border: 1px solid var(--neon-purple);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.assistant-body-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+/* DEEP REASONING BOX */
+.deep-reasoning-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  box-shadow: 0 0 15px rgba(192, 132, 252, 0.15);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.reasoning-top-bar {
+  background: rgba(192, 132, 252, 0.08);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(192, 132, 252, 0.15);
+}
+.reasoning-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neon-purple);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.reasoning-time {
+  font-size: 11px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.arr-icon { font-size: 10px; }
+
+.reasoning-inner-content {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reasoning-waveform-box {
+  width: 100%;
+  height: 42px;
+}
+.purple-wave-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.thinking-steps-box {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.steps-title { font-weight: 600; margin-bottom: 4px; color: var(--text-white); }
+.steps-list { padding-left: 18px; line-height: 1.6; }
+
+/* PROSE & CODE */
+.response-prose-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+.prose-bullets {
+  padding-left: 18px;
+  margin-bottom: 10px;
+}
+.prose-bullets li { margin-bottom: 4px; }
+
+.linear-code-block {
+  background: #080C14;
+  border: 1px solid var(--border-panel);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.code-header {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.code-copy-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+  cursor: pointer;
+}
+.code-copy-btn:hover { background: var(--neon-blue); color: #000; }
+.linear-code-block pre {
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+.kw-purple { color: var(--neon-purple); }
+.kw-blue { color: var(--neon-blue); }
+.kw-green { color: var(--neon-green-bright); }
+
+/* TOOL EXECUTION BADGES */
+.tool-exec-badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+.tool-left-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tool-prefix { color: var(--text-dim); font-size: 11px; }
+.tool-command { font-family: var(--font-mono); color: var(--text-white); font-weight: 500; }
+.tool-timing { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); }
+
+.tool-right-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tool-diff-tag { font-size: 11px; color: var(--text-muted); }
+.text-green { color: var(--neon-green-bright); font-weight: 600; }
+.text-red { color: var(--neon-red); font-weight: 600; }
+.tool-expand-arrow { color: var(--text-dim); font-size: 11px; }
+
+/* BOTTOM LINEAR PROMPT CAPSULE */
+.linear-prompt-footer {
+  padding: 16px 20px;
+}
+
+.linear-prompt-capsule {
+  background: var(--bg-card);
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-pill);
+  padding: 6px 8px 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.auto-pilot-btn {
+  background: linear-gradient(135deg, rgba(0, 242, 254, 0.25) 0%, rgba(56, 189, 248, 0.1) 100%);
+  border: 1.5px solid var(--laser-cyan);
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+  color: var(--laser-cyan);
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.bolt-icon { font-size: 11px; }
+
+.linear-input-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-white);
+}
+
+.prompt-action-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.p-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.p-icon-btn:hover { color: var(--text-white); }
+
+.linear-send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--laser-cyan);
+  border: none;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--laser-cyan);
+  transition: transform 0.15s ease;
+}
+.linear-send-btn:hover { transform: scale(1.08); }
+
+/* ==============================================
+   RIGHT PANEL: ARTIFACT CANVAS & SPEEDOMETER
+   ============================================== */
+.panel-artifact {
+  display: flex;
+  flex-direction: column;
+}
+
+.git-diff-card {
+  margin: 14px 16px 10px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.diff-card-header {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.diff-body-editor {
+  display: flex;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.diff-line-nums {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-dim);
+  padding-right: 10px;
+  border-right: 1px solid var(--border-subtle);
+  user-select: none;
+}
+
+.diff-code-content {
+  padding-left: 10px;
+  flex: 1;
+}
+
+.diff-row { white-space: pre; }
+.diff-add {
+  background: rgba(16, 185, 129, 0.18);
+  color: var(--neon-green-bright);
+}
+.diff-del {
+  background: rgba(239, 68, 68, 0.18);
+  color: #FCA5A5;
+}
+
+/* MOTOR TORQUE SPEEDOMETER GAUGE */
+.motor-torque-card {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.speedometer-wrapper {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.gauge-center-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #0D111A;
+  border: 1.5px solid var(--neon-blue);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-caption {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}

@@ -1,0 +1,22 @@
+{
+  "name": "neo-tokyo-synthwave-studio",
+  "version": "1.0.0",
+  "description": "Cyberpunk 2077 / Synthwave Neon AI Chat Studio with Live Code Editor, VU Meter, and 3D Perspective Grid",
+  "main": "server.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "cyberpunk",
+    "synthwave",
+    "vibecoding",
+    "neon",
+    "matrix",
+    "vu-meter"
+  ],
+  "author": "Abdulaziz Otajonov & Community",
+  "license": "MIT"
+}

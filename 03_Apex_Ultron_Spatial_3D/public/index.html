@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Ultron // Spatial 3D Cybernetic AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Three.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Marked.js for Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MASTER FULLSCREEN 3D WEBGL HOLOGRAPHIC CANVAS -->
+  <canvas id="bg-spatial-canvas" class="bg-spatial-webgl"></canvas>
+
+  <!-- MASTER SPATIAL GLASS WORKSPACE -->
+  <div class="spatial-app-shell" id="app-shell">
+
+    <!-- ==============================================
+         LEFT FLOATING PANEL: FLEET MATRIX
+         ============================================== -->
+    <aside class="spatial-panel panel-left" id="panel-fleet">
+      
+      <div class="panel-header">
+        <span class="panel-title">FLEET MATRIX</span>
+        <button class="panel-toggle-btn" id="btn-toggle-left-close" title="Hide Fleet Panel">◀</button>
+      </div>
+
+      <div class="fleet-agents-tree">
+        
+        <!-- AGENT 1: Neural Planner -->
+        <div class="fleet-agent-row active">
+          <div class="agent-avatar-hologram cyan-ring">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00F2FE" stroke-width="1.8"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7zM9 21h6"/></svg>
+          </div>
+          <div class="agent-info">
+            <div class="agent-name">Neural Planner</div>
+            <div class="agent-status">Deep Reasoning Mode</div>
+          </div>
+          <div class="pulse-dot-amber"></div>
+        </div>
+
+        <div class="tree-vertical-connector"></div>
+
+        <!-- AGENT 2: Shader Architect -->
+        <div class="fleet-agent-row">
+          <div class="agent-avatar-hologram amber-ring">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFA500" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div class="agent-info">
+            <div class="agent-name">Shader Architect</div>
+            <div class="agent-status">3D Mesh Compiler</div>
+          </div>
+          <div class="pulse-dot-green"></div>
+        </div>
+
+        <div class="tree-vertical-connector"></div>
+
+        <!-- AGENT 3: Quantum Tester -->
+        <div class="fleet-agent-row">
+          <div class="agent-avatar-hologram blue-ring">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </div>
+          <div class="agent-info">
+            <div class="agent-name">Quantum Tester</div>
+            <div class="agent-status">Code & Bug Verification</div>
+          </div>
+          <div class="pulse-dot-cyan"></div>
+        </div>
+
+      </div>
+
+      <!-- RADIAL TELEMETRY GAUGE (94.8% Q-FLOPS) -->
+      <div class="radial-gauge-container">
+        <div class="gauge-dial-outer">
+          <svg class="radial-svg" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" class="gauge-track"/>
+            <circle cx="60" cy="60" r="50" class="gauge-fill-cyan"/>
+            <circle cx="60" cy="60" r="44" class="gauge-fill-amber"/>
+          </svg>
+          <div class="gauge-center-content">
+            <div class="gauge-value">94.8%</div>
+            <div class="gauge-label">Q-FLOPS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESIGN TOKENS MINI BLOCK -->
+      <div class="tokens-mini-block">
+        <div class="token-title">ACCENT COLORS</div>
+        <div class="token-swatches-grid">
+          <div class="swatch-cell"><div class="swatch-box bg-laser-cyan"></div><span>Laser Cyan</span></div>
+          <div class="swatch-cell"><div class="swatch-box bg-neon-amber"></div><span>Neon Amber</span></div>
+          <div class="swatch-cell"><div class="swatch-box bg-hologram-blue"></div><span>Holo Blue</span></div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ==============================================
+         CENTER ZONE: GLORIOUS 3D CORE + SPATIAL CHAT
+         ============================================== -->
+    <main class="spatial-center-zone" id="center-zone">
+      
+      <!-- TOP FLOATING TOOLBAR -->
+      <div class="spatial-top-toolbar">
+        <button class="nav-toggle-btn active" id="btn-toggle-fleet" title="Toggle Fleet Matrix (Ctrl+B)">
+          ◀ [FLEET MATRIX]
+        </button>
+        
+        <div class="toolbar-center-status">
+          <span class="status-indicator-dot"></span>
+          <span>ULTRON // HERMES AI: <strong>ONLINE</strong> (gemini-3.6-flash)</span>
+        </div>
+
+        <div class="toolbar-right-actions">
+          <button class="zen-btn" id="btn-max-chat" title="Toggle Max Chat (Ctrl+M)">
+            ⛶ [MAX CHAT]
+          </button>
+          <button class="nav-toggle-btn active" id="btn-toggle-canvas3d" title="Toggle 3D Canvas (Ctrl+D)">
+            [SPATIAL 3D] ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- SPATIAL CHAT STREAM FLOATING GLASS BOX -->
+      <div class="spatial-panel panel-chat-stream" id="panel-chat">
+        
+        <div class="panel-header">
+          <span class="panel-title">SPATIAL CHAT STREAM</span>
+          <span class="chat-model-badge">HERMES DEEP REASONING</span>
+        </div>
+
+        <div class="chat-bubbles-scroll" id="chat-bubbles-scroll">
+          
+          <!-- INITIAL GREETING MESSAGE -->
+          <div class="chat-msg-row assistant-row">
+            <div class="msg-avatar-ultron">⚡</div>
+            <div class="msg-card-glass">
+              <div class="msg-sender-title">Hermes // Ultron Cybernetic Core</div>
+              <div class="msg-body-prose">
+                <p>Salom, <strong>Abdulaziz aka!</strong> 🔮</p>
+                <p>Men <strong>Hermes AI // Ultron Spatial Core</strong>man. Barcha xatoliklar tuzatildi: orqa fondagi 3D gologramma yadro yuqorida to‘liq ochildi, o‘ng panelga esa <strong>haqiqiy metall 3D Robot Ultron boshchasi va orbital koordinata halqalari</strong> o‘rnatildi!</p>
+                
+                <blockquote>
+                  Har qanday murakkab kod, 3D arxitektura yoki savollaringizni bemalol yozing — hammasini qadam-baqadam va tartibli qilib tushuntirib beraman.
+                </blockquote>
+              </div>
+
+              <!-- DUAL-COLOR AUDIO WAVEFORM -->
+              <div class="audio-waveform-container">
+                <canvas id="waveform-canvas" class="waveform-canvas" width="580" height="42"></canvas>
+              </div>
+
+              <!-- NEURAL SYNTHESIS MATRIX -->
+              <div class="neural-synthesis-card">
+                <div class="synthesis-header">
+                  <span class="syn-arrow">∨</span>
+                  <span class="syn-title">Neural Synthesis Matrix</span>
+                </div>
+                <div class="pcb-circuit-area">
+                  <div class="circuit-badges-row">
+                    <span class="exec-pill-cyan">// EXEC // mesh_compiler.py</span>
+                    <span class="exec-pill-amber">// STATUS // 100% SYNCED</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- BOTTOM FLOATING SPATIAL PROMPT CAPSULE -->
+      <div class="floating-spatial-prompt-bar">
+        <input type="text" id="spatial-prompt-input" class="spatial-input-field" placeholder="Ask Ultron or Hermes AI... (Press Enter)" autofocus />
+        <button class="spatial-mic-btn" id="btn-spatial-mic" title="Voice Stream">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5v14M7 5v14M2 9v6M22 9v6"/></svg>
+        </button>
+        <button class="spatial-send-btn" id="btn-spatial-send" title="Send Trigger">
+          Send trigger
+        </button>
+      </div>
+
+    </main>
+
+    <!-- ==============================================
+         RIGHT FLOATING PANEL: SPATIAL 3D CANVAS
+         ============================================== -->
+    <aside class="spatial-panel panel-right" id="panel-canvas3d">
+      
+      <div class="panel-header">
+        <span class="panel-title">SPATIAL 3D CANVAS</span>
+        <button class="panel-toggle-btn" id="btn-toggle-right-close" title="Hide 3D Panel">▶</button>
+      </div>
+
+      <!-- 3D ULTRON CYBER HEAD VIEWPORT -->
+      <div class="head-3d-viewport" id="head-3d-viewport">
+        <canvas id="robot-head-canvas" class="robot-head-canvas"></canvas>
+        
+        <!-- Glowing Coordinate Badges -->
+        <div class="axis-pill axis-x">X: <span id="val-axis-x">0°</span></div>
+        <div class="axis-pill axis-y">Y: <span id="val-axis-y">0°</span></div>
+        <div class="axis-pill axis-z">Z: <span id="val-axis-z">90°</span></div>
+      </div>
+
+      <!-- ROTARY TELEMETRY DIALS -->
+      <div class="rotary-dials-row">
+        
+        <div class="rotary-dial-cell">
+          <div class="rotary-dial-wheel">
+            <svg viewBox="0 0 60 60" class="dial-svg">
+              <circle cx="30" cy="30" r="24" class="dial-bg"/>
+              <circle cx="30" cy="30" r="24" class="dial-arc" stroke-dasharray="100 50"/>
+            </svg>
+            <span class="dial-num" id="dial-num-1">0</span>
+          </div>
+          <div class="dial-name">XYZ</div>
+        </div>
+
+        <div class="rotary-dial-cell">
+          <div class="rotary-dial-wheel">
+            <svg viewBox="0 0 60 60" class="dial-svg">
+              <circle cx="30" cy="30" r="24" class="dial-bg"/>
+              <circle cx="30" cy="30" r="24" class="dial-arc-amber" stroke-dasharray="110 40"/>
+            </svg>
+            <span class="dial-num" id="dial-num-2">70</span>
+          </div>
+          <div class="dial-name">XYZ</div>
+        </div>
+
+        <div class="rotary-dial-cell">
+          <div class="rotary-dial-wheel">
+            <svg viewBox="0 0 60 60" class="dial-svg">
+              <circle cx="30" cy="30" r="24" class="dial-bg"/>
+              <circle cx="30" cy="30" r="24" class="dial-arc-amber" stroke-dasharray="90 60"/>
+            </svg>
+            <span class="dial-num">R9</span>
+          </div>
+          <div class="dial-name">JOINT</div>
+        </div>
+
+      </div>
+
+      <!-- TYPOGRAPHY TOKENS -->
+      <div class="typography-corner-block">
+        <div class="typo-section-label">TYPOGRAPHY</div>
+        <div class="typo-hero-line"><span class="typo-syne">Syne</span> futuristic</div>
+        <div class="typo-sub-line">Space Grotesk</div>
+        <div class="typo-sub-line">JetBrains Mono telemetry</div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

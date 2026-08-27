@@ -1,0 +1,23 @@
+{
+  "name": "obsidian-linear-studio",
+  "version": "1.0.0",
+  "description": "Minimalist Raycast and Vercel-inspired AI Engineering Studio with Deep Reasoning, Live Git Diff and Telemetry",
+  "main": "server.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "linear",
+    "raycast",
+    "vercel",
+    "git-diff",
+    "deep-reasoning",
+    "telemetry",
+    "glassmorphism"
+  ],
+  "author": "Abdulaziz Otajonov & Community",
+  "license": "MIT"
+}

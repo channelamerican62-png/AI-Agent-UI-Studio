@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina // Pure White Translucent Neumorphic Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Three.js for 3D Pearl Sphere -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Marked.js for Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MASTER WORKSPACE SHELL -->
+  <div class="lumina-app-shell">
+
+    <!-- ==============================================
+         LEFT PANEL: NEURAL PODS & NEUMORPHIC GAUGES
+         ============================================== -->
+    <aside class="neu-panel panel-left">
+      
+      <div class="panel-header">
+        <div class="panel-brand">
+          <div class="brand-pearl-orb">✦</div>
+          <span class="brand-title">Lumina Neural</span>
+        </div>
+        <button class="neu-icon-btn" title="More Options">···</button>
+      </div>
+
+      <!-- NEURAL PODS SECTION -->
+      <div class="pods-section">
+        <div class="neu-section-label">ACTIVE PODS (3 ONLINE)</div>
+
+        <!-- POD 1: Vision AI -->
+        <div class="neu-pod-card active">
+          <div class="pod-icon-embossed">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </div>
+          <div class="pod-info">
+            <div class="pod-name">Vision AI Engine</div>
+            <div class="pod-status">Multimodal Vision</div>
+          </div>
+          <div class="neu-led-green"></div>
+        </div>
+
+        <!-- POD 2: Quantum Logic -->
+        <div class="neu-pod-card">
+          <div class="pod-icon-embossed">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="pod-info">
+            <div class="pod-name">Quantum Logic</div>
+            <div class="pod-status">Deep Math Reasoning</div>
+          </div>
+          <div class="neu-led-blue"></div>
+        </div>
+
+        <!-- POD 3: Creative Engine -->
+        <div class="neu-pod-card">
+          <div class="pod-icon-embossed">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="pod-info">
+            <div class="pod-name">Creative Studio</div>
+            <div class="pod-status">UI/UX & Code Synthesis</div>
+          </div>
+          <div class="neu-led-amber"></div>
+        </div>
+
+      </div>
+
+      <!-- CIRCULAR EFFICIENCY DIAL -->
+      <div class="neu-dial-section">
+        <div class="neu-section-label">SYSTEM EFFICIENCY</div>
+        
+        <div class="neu-radial-wrapper">
+          <div class="neu-radial-dial">
+            <svg class="radial-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="48" class="neu-track"/>
+              <circle cx="60" cy="60" r="48" class="neu-fill-blue"/>
+            </svg>
+            <div class="radial-inner-embossed">
+              <div class="radial-score">98.4%</div>
+              <div class="radial-sub">OPTIMIZED</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TELEMETRY STATS PILLS -->
+      <div class="neu-stats-footer">
+        <div class="neu-recessed-stat">
+          <span class="stat-lbl">Latency:</span>
+          <span class="stat-val text-blue">14ms</span>
+        </div>
+        <div class="neu-recessed-stat">
+          <span class="stat-lbl">Memory:</span>
+          <span class="stat-val text-purple">128 MB</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ==============================================
+         CENTER PANEL: CONVERSATIONAL STREAM
+         ============================================== -->
+    <main class="neu-panel panel-center">
+      
+      <div class="panel-header">
+        <div class="stream-header-info">
+          <span class="stream-title">Lumina Conversational Canvas</span>
+          <span class="model-pill">Gemini 3.6 Flash</span>
+        </div>
+        <div class="stream-controls">
+          <button class="neu-icon-btn" id="btn-toggle-cinema" title="Fullscreen View">⛶</button>
+        </div>
+      </div>
+
+      <!-- CHAT STREAM SCROLL AREA -->
+      <div class="chat-stream-scroll" id="chat-stream-scroll">
+        
+        <!-- WELCOME CARD -->
+        <div class="chat-msg-row assistant-side">
+          <div class="avatar-pearl">✦</div>
+          <div class="msg-card-neu">
+            <div class="msg-card-header">
+              <span class="msg-author">Lumina Intelligence</span>
+              <span class="msg-time">Just now</span>
+            </div>
+            
+            <div class="msg-body-prose">
+              <p>Salom, <strong>Abdulaziz aka!</strong> 🕊️✨</p>
+              <p>Men <strong>Lumina Neumorphic Studio</strong>man — toza oppoq qor va marvarid tusli, nozik shaffof shisha hamda taktil 3D bo‘rtma-botiq soyalarga ega eng so‘nggi hashamatli AI interfeysiman.</p>
+              
+              <blockquote>
+                Barcha savollaringiz, tahlillar va dasturlash topshiriqlaringizni yozishingiz mumkin — hammasini eng yuqori darajadagi tartib va estetika bilan taqdim etaman.
+              </blockquote>
+            </div>
+
+            <!-- SOFT PASTEL FREQUENCY RIBBON -->
+            <div class="pastel-ribbon-container">
+              <canvas id="pastel-wave-canvas" class="pastel-wave-canvas" width="560" height="38"></canvas>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FLOATING NEUMORPHIC PILL PROMPT CONSOLE -->
+      <div class="neu-prompt-footer">
+        <div class="neu-prompt-bar">
+          
+          <div class="neu-recessed-input-wrapper">
+            <input type="text" id="prompt-input" class="neu-input" placeholder="Ask Lumina anything... (Press Enter)" autofocus />
+          </div>
+
+          <button class="neu-circle-btn" id="btn-mic" title="Voice Input">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M12 1v22M17 5v14M7 5v14M2 9v6M22 9v6"/></svg>
+          </button>
+
+          <button class="neu-execute-btn" id="btn-send" title="Send Request">
+            <span>✦ Send</span>
+          </button>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ==============================================
+         RIGHT PANEL: 3D PEARL CANVAS & TACTILE ROTARY DIALS
+         ============================================== -->
+    <aside class="neu-panel panel-right">
+      
+      <div class="panel-header">
+        <span class="panel-title">Spatial Pearl Canvas</span>
+        <button class="neu-icon-btn">···</button>
+      </div>
+
+      <!-- 3D IRIDESCENT PEARL GLASS VIEWPORT -->
+      <div class="pearl-3d-viewport">
+        <canvas id="pearl-3d-canvas" class="pearl-3d-canvas"></canvas>
+        <div class="viewport-glass-badge">3D Refraction Core</div>
+      </div>
+
+      <!-- 3 TACTILE NEUMORPHIC ROTARY DIALS -->
+      <div class="tactile-dials-section">
+        <div class="neu-section-label">HAPTIC ROTARY DIALS</div>
+
+        <div class="dials-grid">
+          
+          <!-- DIAL 1 -->
+          <div class="dial-cell">
+            <div class="neu-knob" id="knob-1">
+              <div class="knob-indicator"></div>
+            </div>
+            <div class="knob-title">SENSITIVITY</div>
+            <div class="knob-val text-blue">84%</div>
+          </div>
+
+          <!-- DIAL 2 -->
+          <div class="dial-cell">
+            <div class="neu-knob" id="knob-2">
+              <div class="knob-indicator" style="transform: rotate(45deg);"></div>
+            </div>
+            <div class="knob-title">DISPERSION</div>
+            <div class="knob-val text-purple">1.4x</div>
+          </div>
+
+          <!-- DIAL 3 -->
+          <div class="dial-cell">
+            <div class="neu-knob" id="knob-3">
+              <div class="knob-indicator" style="transform: rotate(90deg);"></div>
+            </div>
+            <div class="knob-title">GAIN</div>
+            <div class="knob-val text-amber">+6 dB</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- COLOR ACCENTS MINI PALETTE -->
+      <div class="neu-palette-footer">
+        <div class="neu-section-label">NEUMORPHIC PALETTE</div>
+        <div class="palette-swatches-row">
+          <div class="sw-pill bg-snow"><span>#F0F3F8</span></div>
+          <div class="sw-pill bg-blue"><span>#3B82F6</span></div>
+          <div class="sw-pill bg-purple"><span>#8B5CF6</span></div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

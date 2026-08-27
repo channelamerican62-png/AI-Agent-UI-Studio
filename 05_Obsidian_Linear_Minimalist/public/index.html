@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obsidian Linear // Raycast & Vercel Minimalist AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Marked.js for Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MASTER WORKSPACE CONTAINER -->
+  <div class="linear-app-container">
+
+    <!-- ==============================================
+         LEFTMOST ICON RAIL (NAVIGATION)
+         ============================================== -->
+    <nav class="icon-rail">
+      <div class="rail-top">
+        <div class="rail-logo-btn" title="Linear Vercel Delta">▲</div>
+        <button class="rail-nav-btn active" title="Chat Stream">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button class="rail-nav-btn" title="CLI Terminal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </button>
+        <button class="rail-nav-btn" title="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+
+      <div class="rail-bottom">
+        <button class="rail-nav-btn" title="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+        <button class="rail-nav-btn" title="Help"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>
+        <button class="rail-nav-btn" title="Preferences"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
+      </div>
+    </nav>
+
+    <!-- ==============================================
+         LEFT PANEL: FLEET DOCK & TELEMETRY
+         ============================================== -->
+    <aside class="obsidian-panel panel-fleet" id="panel-fleet">
+      
+      <div class="panel-header">
+        <span class="panel-title">Fleet Dock</span>
+        <button class="more-btn">···</button>
+      </div>
+
+      <!-- ACTIVE SUBAGENTS SECTION -->
+      <div class="fleet-section">
+        <div class="section-label">Active subagents <span class="sub-dim">(statms active)</span></div>
+
+        <!-- SUBAGENT 1: Deep Research -->
+        <div class="subagent-dock-card">
+          <div class="subagent-top-row">
+            <div class="subagent-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><circle cx="11" cy="11" r="3"/></svg>
+            </div>
+            <div class="subagent-name-stack">
+              <span class="subagent-title">Deep Research</span>
+              <span class="subagent-sub">Parsing repos, repocs...</span>
+            </div>
+            <span class="status-pill">STATUS</span>
+          </div>
+          <div class="subagent-progress-row">
+            <div class="mini-progress-bar"><div class="mini-progress-fill" style="width: 75%;"></div></div>
+            <span class="progress-label">Completing...</span>
+          </div>
+        </div>
+
+        <!-- SUBAGENT 2: CAD Architect -->
+        <div class="subagent-dock-card">
+          <div class="subagent-top-row">
+            <div class="subagent-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div class="subagent-name-stack">
+              <span class="subagent-title">CAD Architect</span>
+              <span class="subagent-sub">Parsing codestrenomicat</span>
+            </div>
+            <span class="status-pill">STATUS</span>
+          </div>
+        </div>
+
+        <!-- SUBAGENT 3: Test Runner -->
+        <div class="subagent-dock-card">
+          <div class="subagent-top-row">
+            <div class="subagent-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="subagent-name-stack">
+              <span class="subagent-title">Test Runner</span>
+              <span class="subagent-sub">Parsing repos sot</span>
+            </div>
+            <span class="status-pill">STATUS</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- LIVE TELEMETRY SECTION -->
+      <div class="telemetry-dock-section">
+        <div class="section-label">Live Telemetry</div>
+
+        <div class="telemetry-item">
+          <div class="telemetry-label-row">
+            <span class="t-label">Tokens Streamed</span>
+            <span class="t-sub">Streamed</span>
+          </div>
+          <div class="telemetry-val-hero" id="stat-tokens">48.2k</div>
+        </div>
+
+        <div class="telemetry-item">
+          <div class="telemetry-label-row">
+            <span class="t-label">Speed</span>
+            <span class="t-sub">124 t/s</span>
+          </div>
+          <div class="telemetry-val-hero text-white" id="stat-speed">124 t/s</div>
+        </div>
+
+        <div class="telemetry-item">
+          <div class="telemetry-label-row">
+            <span class="t-label">Context</span>
+            <span class="t-sub">18%/1M</span>
+          </div>
+          <div class="context-bar-container">
+            <div class="context-bar-fill" style="width: 18%;"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- ==============================================
+         CENTER PANEL: CHAT STREAM & DEEP REASONING
+         ============================================== -->
+    <main class="obsidian-panel panel-chat" id="panel-chat">
+      
+      <div class="panel-header">
+        <span class="panel-title flex-center"><span class="chat-header-icon">💬</span> Chat Stream</span>
+        <button class="more-btn">···</button>
+      </div>
+
+      <!-- CHAT STREAM SCROLL VIEW -->
+      <div class="chat-stream-scroll" id="chat-stream-scroll">
+        
+        <!-- INITIAL USER MESSAGE (1:1 PIXEL MATCH) -->
+        <div class="chat-topic-header">
+          Modern conversational stream with rich markdown hierarchy.
+        </div>
+
+        <!-- INITIAL ASSISTANT MESSAGE CARD -->
+        <div class="assistant-response-block">
+          <div class="assistant-logo-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C084FC" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M7.5 7.5l9 9M7.5 16.5l9-9"/></svg>
+          </div>
+
+          <div class="assistant-body-stack">
+            
+            <!-- COLLAPSIBLE DEEP REASONING BOX -->
+            <div class="deep-reasoning-card">
+              <div class="reasoning-top-bar" id="btn-toggle-reasoning">
+                <span class="reasoning-title"><span class="arr-icon">∨</span> Deep Reasoning</span>
+                <span class="reasoning-time">Thought for 3.4s <span class="arr-icon">∧</span></span>
+              </div>
+
+              <div class="reasoning-inner-content" id="reasoning-content">
+                <!-- PURPLE SINE WAVEFORM CANVAS -->
+                <div class="reasoning-waveform-box">
+                  <canvas id="purple-wave-canvas" class="purple-wave-canvas" width="560" height="42"></canvas>
+                </div>
+
+                <div class="thinking-steps-box">
+                  <div class="steps-title">Thinking Steps:</div>
+                  <ol class="steps-list">
+                    <li>Thinking thinking statues neurnas wave...</li>
+                    <li>Thinking thinking about a cAD acventoes...</li>
+                    <li>Thinking thinking that from the assistant....</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <!-- MARKDOWN CONTENT BODY -->
+            <div class="response-prose-text">
+              <ul class="prose-bullets">
+                <li>Clean bullet contract to some toveh writing salveraos</li>
+                <li>Codify and deploy source orooatons</li>
+                <li>Suggest the assistant and connunations/ibutons:</li>
+              </ul>
+
+              <!-- CODE BLOCK -->
+              <div class="linear-code-block">
+                <div class="code-header">
+                  <span>kinematics.js</span>
+                  <button class="code-copy-btn">COPY</button>
+                </div>
+                <pre><code><span class="kw-purple">import</span> * = kinematics.js;
+<span class="kw-purple">export class</span> <span class="kw-blue">.functon</span> kinematics;</code></pre>
+              </div>
+            </div>
+
+            <!-- TOOL EXECUTION BADGES -->
+            <div class="tool-exec-badge">
+              <div class="tool-left-info">
+                <span class="tool-prefix">'- Tool Execution</span>
+                <span class="tool-command">view_file kinematics.js</span>
+              </div>
+              <span class="tool-timing">Done 18ms</span>
+            </div>
+
+            <div class="tool-exec-badge">
+              <div class="tool-left-info">
+                <span class="tool-prefix">🔧 Tool Execution</span>
+                <span class="tool-command">replace_file_content</span>
+              </div>
+              <div class="tool-right-info">
+                <span class="tool-diff-tag">Updated <span class="text-green">+42</span> <span class="text-red">-12</span> lines</span>
+                <span class="tool-expand-arrow">∨</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM FLOATING LINEAR PROMPT CAPSULE -->
+      <div class="linear-prompt-footer">
+        <div class="linear-prompt-capsule">
+          
+          <button class="auto-pilot-btn" id="btn-autopilot" title="Toggle Auto-Pilot">
+            <span class="bolt-icon">⚡</span> AUTO-PILOT
+          </button>
+
+          <input type="text" id="linear-input" class="linear-input-field" placeholder="Ask Obsidian Linear AI... (Press Enter)" autofocus />
+
+          <div class="prompt-action-icons">
+            <button class="p-icon-btn" title="Attach file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+            <button class="p-icon-btn" title="Voice Input"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5v14M7 5v14M2 9v6M22 9v6"/></svg></button>
+            <button class="linear-send-btn" id="btn-send" title="Send Trigger">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="2 2 22 12 2 22 2 13 14 12 2 11 2 2"/></svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ==============================================
+         RIGHT PANEL: ARTIFACT CANVAS & SPEEDOMETER
+         ============================================== -->
+    <aside class="obsidian-panel panel-artifact" id="panel-artifact">
+      
+      <div class="panel-header">
+        <span class="panel-title">Artifact Canvas</span>
+        <button class="more-btn">···</button>
+      </div>
+
+      <!-- LIVE GIT DIFF VIEWER -->
+      <div class="git-diff-card">
+        <div class="diff-card-header">Live Git diff</div>
+        <div class="diff-body-editor">
+          <div class="diff-line-nums">
+            <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>37</span><span>38</span><span>39</span>
+          </div>
+          <div class="diff-code-content">
+<div class="diff-row"><span class="kw-purple">import</span> Cust <span class="kw-purple">from</span> <span class="kw-green">'ame/trant'</span>;</div>
+<div class="diff-row"><span class="kw-purple">import</span> { TypeScript } <span class="kw-purple">from</span> <span class="kw-green">'TypeScript'</span>;</div>
+<div class="diff-row">&nbsp;</div>
+<div class="diff-row"><span class="kw-purple">export default const</span> Assistant {</div>
+<div class="diff-row">&nbsp;&nbsp;<span class="kw-purple">const</span> defaultlineneoe => {</div>
+<div class="diff-row diff-add">+   <span class="kw-purple">const</span> addded.kinematics() {</div>
+<div class="diff-row diff-add">+     <span class="kw-purple">return</span> automaticaly.activation, inc</div>
+<div class="diff-row diff-add">+</div>
+<div class="diff-row diff-add">+   };</div>
+<div class="diff-row diff-del">-   deleted replace_file_content! {</div>
+<div class="diff-row diff-del">-     conserts.replace__file_content, +42;</div>
+<div class="diff-row diff-del">-     returnMeofindKvctor.accdale_conent</div>
+<div class="diff-row diff-del">-   });</div>
+<div class="diff-row">&nbsp;&nbsp;};</div>
+<div class="diff-row">};</div>
+<div class="diff-row">&nbsp;</div>
+<div class="diff-row"><span class="kw-purple">export default</span> seoRepdet'upStringEntry(a</div>
+<div class="diff-row">&nbsp;&nbsp;<span class="kw-purple">import default</span> <span class="kw-green">".kinematicsss"</span>;</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOTOR TORQUE SPEEDOMETER GAUGE -->
+      <div class="motor-torque-card">
+        <div class="speedometer-wrapper">
+          <canvas id="gauge-canvas" class="gauge-canvas" width="220" height="220"></canvas>
+          <div class="gauge-center-badge">M</div>
+        </div>
+        <div class="gauge-caption">Motor Torque</div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "apex-ultron-3d-studio",
+  "version": "2.0.0",
+  "description": "Futuristic Three.js WebGL 3D Spatial Ultron AI Chat Studio with Markdown & Audio Waveforms",
+  "main": "server.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "ultron",
+    "threejs",
+    "webgl",
+    "spatial-3d",
+    "visionos",
+    "jarvis",
+    "markdown",
+    "vibecoding"
+  ],
+  "author": "Abdulaziz Otajonov & Community",
+  "license": "MIT"
+}

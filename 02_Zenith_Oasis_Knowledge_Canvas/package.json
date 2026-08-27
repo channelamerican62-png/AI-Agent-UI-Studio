@@ -1,0 +1,22 @@
+{
+  "name": "zenith-oasis-ai-studio",
+  "version": "2.0.0",
+  "description": "Notion-Style Knowledge Canvas, Neural Node Map & Multi-Agent Swarm Chat UI",
+  "main": "server.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "notion-style",
+    "knowledge-canvas",
+    "mindmap",
+    "neural-graph",
+    "glassmorphism",
+    "vibecoding"
+  ],
+  "author": "Abdulaziz Otajonov & Community",
+  "license": "MIT"
+}
